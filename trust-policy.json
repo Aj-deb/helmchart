@@ -1,0 +1,18 @@
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "oidc.eks.us-east-1.amazonaws.com/id/055F6FF5B8C1E23BCF148B631554837C"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "$oidc_provider:aud": "sts.amazonaws.com",
+          "$oidc_provider:sub": "system:serviceaccount:ecommerce-dev:ebs-csi-controller-sa"
+        }
+      }
+    }
+  ]
+}

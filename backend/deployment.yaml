@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-backendsvc
+  namespace: {{ .Release.Name }}
+spec:
+  selector:
+      {{ include "ecommerce.backendSelector" .| nindent 4}}
+  ports:
+  - port: {{ .Values.backend.service.port }}
+    targetPort: {{ .Values.backend.service.targetPort }}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend
+  namespace: {{ .Release.Name }}
+  labels:
+    app: backend
+spec:
+  replicas: {{ .Values.backend.replicas}}
+  selector: 
+    matchLabels:
+      {{ include "ecommerce.backendSelector" .| nindent 6}}
+  template:
+    metadata:
+     labels:
+      {{ include "ecommerce.backendSelector" .| nindent 6}}
+    spec:
+      containers:
+        - name: backend
+          image: {{ .Values.backend.image }}
+          ports:
+          - containerPort: {{ .Values.backend.containerPort }}
+          env:
+          - name: POSTGRES_URL
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: POSTGRES_URL 
+          
+          - name: REDIS_URL
+            valueFrom:
+              secretKeyRef:
+                name: redis-env
+                key: REDIS_URL
+
+          - name: RABBITMQ_URL
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: RABBITMQ_URL
+      imagePullSecrets:
+        - name: regcred
+           

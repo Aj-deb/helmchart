@@ -1,0 +1,35 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Release.Name }}
+  namespace: gateway-resources
+spec:
+  gatewayClassName: nginx
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    # hostname: "app.example.com"
+    allowedRoutes:
+      namespaces:
+        from : Selector
+        selector:
+          matchLabels:
+            shared-gateway: allowed
+
+  - name: https
+    protocol: HTTPS
+    port: 443
+    # hostname: "app.example.com"
+    tls:
+      mode: Terminate
+      certificateRefs:
+        - kind: Secret
+          group: ""
+          name: app-tls
+    allowedRoutes:
+      namespaces:
+        from : Selector
+        selector:
+          matchLabels:
+            shared-gateway: allowed

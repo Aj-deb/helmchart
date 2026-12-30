@@ -1,0 +1,8 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: taran-Cluster-role        # The unique name for this cluster-wide role
+rules:
+- apiGroups: [""]                  # The API group (core group uses "")
+  resources: ["pods", "services", "nodes", "serviceaccounts"]  # The target resources
+  verbs: ["get", "list", "watch"] 

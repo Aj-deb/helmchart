@@ -1,0 +1,9 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: default
+rules:
+  - apiGroups: [""] # indicates that this role is applciabelt to only core api groups not namesapce
+    resources: ["pods"] #anyhting kuberntes obejct
+    verbs: ["get", "which", "list"] # kya command use kr statkta hai
